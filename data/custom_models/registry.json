@@ -1,0 +1,66 @@
+{
+  "models": [
+    {
+      "id": "hard-hat-detector-fd81",
+      "name": "Hard hat detector",
+      "classes": [
+        "no_helmet",
+        "helmet"
+      ],
+      "alert_classes": [
+        "no_helmet"
+      ],
+      "threshold": 0.5,
+      "enabled": false,
+      "versions": [
+        {
+          "version": 1,
+          "job_id": "job-20261215-143447-2b21",
+          "dataset": "Hard hats (SHWD)",
+          "metrics": {
+            "map50": 0.9225,
+            "map50_95": 0.5947,
+            "precision": 0.9185,
+            "recall": 0.8601,
+            "verdict": "good"
+          },
+          "imgsz": 640,
+          "created_at": "2026-12-21T20:50:55Z"
+        }
+      ],
+      "active_version": 1,
+      "created_at": "2026-12-21T20:50:55Z"
+    },
+    {
+      "id": "fire-and-smoke-058b",
+      "name": "Fire and smoke",
+      "classes": [
+        "smoke",
+        "fire"
+      ],
+      "alert_classes": [
+        "smoke",
+        "fire"
+      ],
+      "threshold": 0.5,
+      "enabled": false,
+      "versions": [
+        {
+          "version": 1,
+          "job_id": "fire-smoke-v2 (job-20261226-232300-12c0 plus pictures without smoke)",
+          "dataset": "Fire and smoke",
+          "metrics": {
+            "map50": 0.743,
+            "precision": 0.749,
+            "recall": 0.68,
+            "verdict": "usable"
+          },
+          "imgsz": 640,
+          "created_at": "2026-12-27T01:40:02Z"
+        }
+      ],
+      "active_version": 1,
+      "created_at": "2026-12-27T01:40:02Z"
+    }
+  ]
+}
