@@ -51,6 +51,6 @@
       "v8": 1
     }
   },
-  "onnx_sha256": "fbc4124818091b890955180919b64859ea414774ee43a7b393cefab2e22f5a4e",
+  "onnx_sha256": "7f153f375817eb6d977bfb0c73dfe9ca30924b976070f17f7160f0614b9004c0",
   "previous_model": "weapon_gun_knife_yolo11n.v7.onnx (gun 0.50, knife 0.55)"
 }
