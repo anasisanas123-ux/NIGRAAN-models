@@ -1,15 +1,16 @@
 # NIGRAAN models
 
-Trained model files for [NIGRAAN](https://github.com/anasisanas123-ux/NIGRAAN), a campus surveillance final-year project. They belong with the branch `fewer-false-alerts` (updated 29 December 2026).
+Trained model files for [NIGRAAN](https://github.com/anasisanas123-ux/NIGRAAN), a campus surveillance final-year project. They belong with the branch `better-recognition` (updated 29 December 2026).
 
 ## Install
 
 1. Download the NIGRAAN project (the branch above) and this repository.
-2. Copy this repository's `data` folder into the NIGRAAN project folder, so the files land in `data/models` and `data/custom_models`. On a computer that already has its own trained detectors, back up `data/custom_models` first: the `registry.json` files will be replaced.
+2. Copy this repository's `data` and `models` folders into the NIGRAAN project folder, so the files land in `data/models`, `data/custom_models` and `models`. On a computer that already has its own trained detectors, back up `data/custom_models` first: the `registry.json` files will be replaced.
 3. In this repository's folder, check the download with `sha256sum -c SHA256SUMS` (Git Bash or Linux). Every line should say `OK`.
-4. In the NIGRAAN folder, after installing its requirements, run `.\venv\Scripts\python.exe scripts\download_models.py` to get the person re-identification model.
+4. In the NIGRAAN folder, after installing its requirements, run `.\venv\Scripts\python.exe scripts\download_models.py` to get the original OSNet body model.
+5. For better face recognition, also run `.\venv\Scripts\python.exe tools\prepare_face_model.py` once. It downloads and prepares the AdaFace model.
 
-The face models and the search model (about 600 MB) are not here. They download by themselves the first time they are used.
+The face models and the search model are not here. AdaFace comes from step 5; without it NIGRAAN uses ArcFace. The others download by themselves the first time they are used.
 Passwords, `.env` files, face data and the database are not here either; set those up on each computer.
 
 ## Files
@@ -24,13 +25,12 @@ Passwords, `.env` files, face data and the database are not here either; set tho
 | `data/custom_models/violence/` | Violence versions 1 to 4; version 4 is active (threshold 0.65) |
 | `data/custom_models/fire-and-smoke-058b/` | Fire and smoke detector, versions 1 and 2; version 2 is active (threshold 0.35), switched off by default |
 | `data/custom_models/hard-hat-detector-fd81/` | Hard hat detector, switched off by default |
+| `data/models/person_nigraan_yolo11s.pt` | Person detector in use: YOLO11s fine-tuned for high cameras and crowds |
+| `data/models/person_reid_vit_s.pt` | Main body-matching model: PersonViT-S fine-tuned on indoor multi-camera recordings |
+| `models/osnet_nigraan_multicam.pth` | Second body-matching model: OSNet fine-tuned on indoor multi-camera recordings |
 | `data/models/yolo*.pt` | Standard Ultralytics person, pose and starting models |
 
 Switch detectors on or off in the dashboard under **Modules**.
-
-## Not included
-
-The person detector and the body-matching model that were fine-tuned for NIGRAAN are not in this repository. Without them NIGRAAN uses the standard YOLOv8s and OSNet models, so person detection and unknown-person IDs will be less accurate than in the project's `docs/ACCURACY.md`.
 
 ## Limits and licences
 
@@ -43,6 +43,8 @@ These are student research models, not a certified safety system. A person must 
 | Violence, acted | 135 of 187 fights | 2 of 90 calm clips |
 | Fire and smoke | 20 of 22 videos | 6 of 118 other videos |
 
+Body matching puts the right person first on another camera in 82% of checks (72% before PersonViT was added). In five test scenes with 7 people each, the system gave about 8 unknown IDs, so one person can still get two.
+
 Alert levels were chosen on many of these same tests, so expect lower results on new cameras. Small knives and distant weapons are often missed.
 
-The YOLO models are based on Ultralytics YOLO (AGPL-3.0). The weapon training data includes **non-commercial** datasets (Simuletic CCTV knife detection, CC BY-NC-SA 4.0, and US Real-time gun detection in CCTV, CC BY-NC 4.0) and one share-alike dataset (University of Granada OD-WeaponDetection, CC BY-SA 4.0), so use the weapon models for non-commercial work only. Its other sources are listed in `data/models/weapon_gun_knife_yolo11n.json`. Check the original dataset terms before reusing any other model.
+The YOLO models are based on Ultralytics YOLO (AGPL-3.0). The weapon training data includes **non-commercial** datasets (Simuletic CCTV knife detection, CC BY-NC-SA 4.0, and US Real-time gun detection in CCTV, CC BY-NC 4.0) and one share-alike dataset (University of Granada OD-WeaponDetection, CC BY-SA 4.0), so use the weapon models for non-commercial work only. Its other sources are listed in `data/models/weapon_gun_knife_yolo11n.json`. The person detector was trained on CrowdHuman, MOT17, MMPTracking and COCO pictures, and the body models on MMPTracking, starting from MSMT17 weights. Several of these are for research or non-commercial use only, so use these three models for non-commercial research only. PersonViT code is Apache-2.0. Check the original dataset terms before reusing any other model.
